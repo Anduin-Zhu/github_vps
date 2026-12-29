@@ -188,6 +188,30 @@ bash start_new.sh win11
 
 `.devcontainer/devcontainer.json` 已配置 `forwardPorts`，Codespaces 会自动转发 8006 / 3389 / 4200 / 8022；若端口面板仍为空，可执行 `gh codespace ports forward 8006:8006`。
 
+## CentOS 7（仅 SSH）
+
+`start_centos7.sh` 会启动一个轻量 CentOS 7 容器（约 300MB，**仅 SSH，不占 3389**，可与 Windows 并存）。CentOS 7 已于 2024-06-30 EOL，脚本会自动把失效的 yum 源切换到归档源，仅建议用于旧环境兼容性测试。
+
+```bash
+CENTOS7_ROOT_PASSWORD='你的密码' bash start_centos7.sh
+```
+
+连接（Codespaces 里需先转发 8022 端口）：
+
+```bash
+ssh root@localhost -p 8022
+```
+
+其他命令：
+
+```bash
+bash start_centos7.sh status      # 查看状态
+bash start_centos7.sh shell       # 进入容器
+bash start_centos7.sh stop        # 停止（数据保留）
+```
+
+若 8022 与 Ubuntu 冲突，可设 `CENTOS7_SSH_PORT=8023`；若 yum 归档源不通，可设 `CENTOS7_MIRROR=vault` 并加 `--force` 重建。
+
 ## 端口说明
 
 | 系统      | 服务       | 端口   |
