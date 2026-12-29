@@ -164,14 +164,16 @@ bash start.sh stop win11
 bash start.sh stop
 ```
 
-## 修复版脚本说明
+## 新脚本 start_new.sh（推荐）
 
-`start.sh` 已改为后台启动（`up -d`）并开启自动重启，启动后会校验容器是否真正在运行；配置文件默认存在即保留，需要重新生成时加 `--force`。
+原 `start.sh` 保留不动；修复版单独放在 `start_new.sh`，用法一致但更稳：后台启动（`up -d`）+ 自动重启 + 启动后校验容器真实运行状态；配置文件默认存在即保留，需要重新生成时加 `--force`。
 
 ```bash
-bash start.sh status                 # 查看容器与磁盘状态
-bash start.sh restart win11          # 重启 Windows（不能用 all，因为与 Ubuntu 共用 3389）
-bash start.sh win11 --force          # 强制重新生成 windows/docker-compose.yml
+bash start_new.sh                    # 默认启动 Windows 11
+bash start_new.sh ubuntu             # 启动 Ubuntu Desktop
+bash start_new.sh status             # 查看容器与磁盘状态
+bash start_new.sh restart win11      # 重启 Windows（不能用 all，因为与 Ubuntu 共用 3389）
+bash start_new.sh win11 --force      # 强制重新生成 windows/docker-compose.yml
 ```
 
 脚本会自动寻找可用空间 ≥ 50G 的数据盘（优先 `/tmp`），找不到时**报错退出**，避免把 Windows 虚拟盘写进 32G 的系统盘。可按需显式指定：
@@ -181,7 +183,7 @@ MIN_SIZE_GB=30 \
 WINDOWS_STORAGE_PATH=/tmp/windows/docker-windows-storage \
 WINDOWS_DISK_SIZE=32G WINDOWS_DISK2_SIZE=0 \
 WINDOWS_RAM_SIZE=6G \
-bash start.sh win11
+bash start_new.sh win11
 ```
 
 `.devcontainer/devcontainer.json` 已配置 `forwardPorts`，Codespaces 会自动转发 8006 / 3389 / 4200 / 8022；若端口面板仍为空，可执行 `gh codespace ports forward 8006:8006`。
