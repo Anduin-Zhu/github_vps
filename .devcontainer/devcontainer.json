@@ -1,0 +1,10 @@
+{
+  "name": "github_vps",
+  "forwardPorts": [8006, 3389, 4200, 8022],
+  "portsAttributes": {
+    "8006": { "label": "Windows Web", "onAutoForward": "notify" },
+    "3389": { "label": "RDP", "onAutoForward": "notify" },
+    "4200": { "label": "Ubuntu Web Terminal", "onAutoForward": "notify" },
+    "8022": { "label": "Ubuntu SSH", "onAutoForward": "silent" }
+  }
+}
